@@ -1,0 +1,54 @@
+{
+  "info": { "name": "Biblioteca Educativa API - CRUD completo", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [
+    { "key": "baseUrl", "value": "https://localhost:7000" },
+    { "key": "token", "value": "" },
+    { "key": "correo", "value": "" },
+    { "key": "password", "value": "" },
+    { "key": "idUsuario", "value": "1" }, { "key": "idRecurso", "value": "1" }, { "key": "idEjemplar", "value": "1" }, { "key": "idEstudiante", "value": "1" }, { "key": "idPrestamo", "value": "1" }
+  ],
+  "item": [
+    { "name": "Autenticación", "item": [
+      { "name": "Login", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\n  \"correo\": \"{{correo}}\",\n  \"password\": \"{{password}}\"\n}"}, "url": "{{baseUrl}}/api/auth/login" }, "event": [{"listen":"test","script":{"exec":["if (pm.response.code === 200) { pm.collectionVariables.set('token', pm.response.json().data.token); }"]}}] },
+      { "name": "Logout", "request": { "method": "POST", "header": [{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/api/auth/logout" } }
+    ] },
+    { "name": "Usuarios (Administrador)", "item": [
+      { "name":"Crear usuario", "request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"nombre\":\"Prueba\",\"apellidos\":\"Postman\",\"correo\":\"prueba.postman@biblioteca.local\",\"password\":\"Prueba123!\",\"idRol\":2}"},"url":"{{baseUrl}}/api/usuarios"}},
+      { "name":"Listar usuarios", "request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/usuarios"}},
+      { "name":"Obtener usuario", "request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/usuarios/{{idUsuario}}"}},
+      { "name":"Actualizar usuario", "request":{"method":"PUT","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"nombre\":\"Prueba\",\"apellidos\":\"Postman Actualizado\",\"idRol\":2}"},"url":"{{baseUrl}}/api/usuarios/{{idUsuario}}"}},
+      { "name":"Desactivar usuario", "request":{"method":"DELETE","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/usuarios/{{idUsuario}}"}}
+    ] },
+    { "name":"Recursos", "item":[
+      {"name":"Crear recurso","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"codigoInterno\":\"POSTMAN-001\",\"titulo\":\"Libro de prueba\",\"autor\":\"Postman\",\"editorial\":\"Biblioteca\",\"anoPublicacion\":2026,\"idCategoria\":1,\"ubicacion\":\"Pruebas\",\"descripcion\":\"Registro de prueba\"}"},"url":"{{baseUrl}}/api/recursos"}},
+      {"name":"Listar recursos","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/recursos?pagina=1&tamano=20"}},
+      {"name":"Obtener recurso","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/recursos/{{idRecurso}}"}},
+      {"name":"Actualizar recurso","request":{"method":"PUT","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"titulo\":\"Libro de prueba actualizado\",\"autor\":\"Postman\",\"editorial\":\"Biblioteca\",\"anoPublicacion\":2026,\"idCategoria\":1,\"ubicacion\":\"Pruebas\",\"descripcion\":\"Registro actualizado\"}"},"url":"{{baseUrl}}/api/recursos/{{idRecurso}}"}},
+      {"name":"Desactivar recurso","request":{"method":"DELETE","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/recursos/{{idRecurso}}"}},
+      {"name":"Buscar por título","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/recursos/buscar/titulo?q=Libro"}},
+      {"name":"Buscar por autor","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/recursos/buscar/autor?q=Postman"}},
+      {"name":"Filtrar categoría","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/recursos/categoria/1"}}
+    ]},
+    {"name":"Ejemplares","item":[
+      {"name":"Crear ejemplar","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"codigoEjemplar\":\"POSTMAN-003-01\"}"},"url":"{{baseUrl}}/api/ejemplares/recurso/{{idRecurso}}"}},
+      {"name":"Listar por recurso","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/ejemplares/recurso/{{idRecurso}}"}},
+      {"name":"Cambiar estado","request":{"method":"PATCH","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"nuevoEstado\":\"EnReparacion\"}"},"url":"{{baseUrl}}/api/ejemplares/{{idEjemplar}}/estado"}}
+    ]},
+    {"name":"Estudiantes","item":[
+      {"name":"Crear estudiante","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"identificacion\":\"POSTMAN-001\",\"nombre\":\"Estudiante\",\"apellidos\":\"Prueba\",\"grado\":\"7\",\"seccion\":\"A\"}"},"url":"{{baseUrl}}/api/estudiantes"}},
+      {"name":"Listar estudiantes","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/estudiantes"}},
+      {"name":"Obtener estudiante","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/estudiantes/{{idEstudiante}}"}},
+      {"name":"Actualizar estudiante","request":{"method":"PUT","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"nombre\":\"Estudiante\",\"apellidos\":\"Prueba Actualizada\",\"grado\":\"8\",\"seccion\":\"B\"}"},"url":"{{baseUrl}}/api/estudiantes/{{idEstudiante}}"}},
+      {"name":"Desactivar estudiante","request":{"method":"DELETE","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/estudiantes/{{idEstudiante}}"}},
+      {"name":"Buscar estudiante","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/estudiantes/buscar?q=Estudiante"}},
+      {"name":"Filtrar grado","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/estudiantes/grado/7"}}
+    ]},
+    {"name":"Préstamos","item":[
+      {"name":"Registrar préstamo","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"idEjemplar\":{{idEjemplar}},\"idEstudiante\":{{idEstudiante}},\"fechaDevolucionEsperada\":\"2026-08-01T00:00:00\"}"},"url":"{{baseUrl}}/api/prestamos"}},
+      {"name":"Obtener préstamo","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/prestamos/{{idPrestamo}}"}},
+      {"name":"Historial por estudiante","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/prestamos/estudiante/{{idEstudiante}}"}},
+      {"name":"Pendientes","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/prestamos/pendientes?filtro=TODOS"}},
+      {"name":"Devolver préstamo","request":{"method":"PATCH","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{}"},"url":"{{baseUrl}}/api/prestamos/{{idPrestamo}}/devolver"}}
+    ]}
+  ]
+}

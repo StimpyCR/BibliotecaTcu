@@ -13,7 +13,7 @@
     </RootPath>
     <RootNamespace>DB</RootNamespace>
     <AssemblyName>DB</AssemblyName>
-    <ModelCollation>1033, CI</ModelCollation>
+    <ModelCollation>1033,CI</ModelCollation>
     <DefaultFileStructure>BySchemaAndSchemaType</DefaultFileStructure>
     <DeployToDatabase>True</DeployToDatabase>
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
@@ -22,6 +22,8 @@
     <SqlServerVerification>False</SqlServerVerification>
     <IncludeCompositeObjects>True</IncludeCompositeObjects>
     <TargetDatabaseSet>True</TargetDatabaseSet>
+    <DefaultCollation>SQL_Latin1_General_CP1_CI_AS</DefaultCollation>
+    <DefaultFilegroup>PRIMARY</DefaultFilegroup>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <OutputPath>bin\Release\</OutputPath>
@@ -56,5 +58,52 @@
   <Import Condition="'$(SQLDBExtensionsRefPath)' == ''" Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
   <ItemGroup>
     <Folder Include="Properties" />
+    <Folder Include="dbo\" />
+    <Folder Include="dbo\Tables\" />
+    <Folder Include="dbo\Views\" />
+    <Folder Include="dbo\Stored Procedures\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Include="dbo\Tables\Rol.sql" />
+    <Build Include="dbo\Tables\Categoria.sql" />
+    <Build Include="dbo\Tables\Estudiante.sql" />
+    <Build Include="dbo\Tables\Usuario.sql" />
+    <Build Include="dbo\Tables\RecursoBibliografico.sql" />
+    <Build Include="dbo\Tables\Ejemplar.sql" />
+    <Build Include="dbo\Tables\Prestamo.sql" />
+    <Build Include="dbo\Tables\AuditoriaTransaccion.sql" />
+    <Build Include="dbo\Views\vw_EjemplaresDisponibles.sql" />
+    <Build Include="dbo\Views\vw_PrestamosActivos.sql" />
+    <Build Include="dbo\Views\vw_HistorialAuditoria.sql" />
+    <Build Include="dbo\Views\vw_Disponibilidad_Ejemplares.sql" />
+    <Build Include="dbo\Views\vw_Estado_Prestamos.sql" />
+    <Build Include="dbo\Views\vw_Estadisticas_Prestamos_Estudiante.sql" />
+    <Build Include="dbo\Views\vw_Actividad_Bibliotecarios.sql" />
+    <Build Include="dbo\Views\vw_Recursos_Mas_Consultados.sql" />
+    <Build Include="dbo\Stored Procedures\sp_RegistrarPrestamo.sql" />
+    <Build Include="dbo\Stored Procedures\sp_DevolverLibro.sql" />
+    <Build Include="dbo\Stored Procedures\sp_CrearEjemplar.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Usuarios_Crear.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Usuarios_ObtenerPorCorreo.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Usuarios_ObtenerPorId.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Usuarios_Listar.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Usuarios_Actualizar.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Usuarios_Desactivar.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Recursos_Crear.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Recursos_ObtenerPorId.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Recursos_BuscarPorTitulo.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Recursos_BuscarPorAutor.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Recursos_ListarPorCategoria.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Ejemplares_ActualizarEstado.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Ejemplares_ListarPorRecurso.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Estudiantes_Crear.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Estudiantes_ObtenerPorId.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Estudiantes_BuscarPorNombre.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Estudiantes_ListarPorGrado.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Prestamos_ObtenerPorId.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Prestamos_ListarPorEstudiante.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Prestamos_ListarPendientes.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Prestamos_MarcarComoDevoluciones.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Auditoria_ObtenerHistorial.sql" />
   </ItemGroup>
 </Project>

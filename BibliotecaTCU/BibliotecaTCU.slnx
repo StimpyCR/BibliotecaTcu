@@ -2,7 +2,7 @@
   <Project Path="AB/AB.csproj" />
   <Project Path="AD/AD.csproj" />
   <Project Path="API/API.csproj" />
-  <Project Path="DB/DB.sqlproj">
+  <Project Path="DB/DB.sqlproj" Id="a5657b7b-270c-4056-964f-eda5a5bb10b3">
     <Build />
     <Deploy />
   </Project>

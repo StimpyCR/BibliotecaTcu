@@ -18,6 +18,7 @@ public record CrearPrestamoRequest(int IdEjemplar, int IdEstudiante, DateTime Fe
 public record DevolverPrestamoRequest(DateTime? FechaDevolucionReal);
 public record PrestamoResponse(int IdPrestamo, DateTime FechaPrestamo, DateTime FechaDevolucionEsperada, DateTime? FechaDevolucionReal, string Estado, int IdEjemplar, int IdEstudiante, string NombreEstudiante, string Titulo, string NombreBibliotecario, int DiasAtraso);
 public record CategoriaResponse(int IdCategoria, string Nombre);
+public sealed class Categoria { public int Id { get; init; } public required string Nombre { get; init; } }
 public record AuditoriaResponse(int IdAuditoria, DateTime FechaHoraUtc, string Usuario, string TipoTransaccion, string TablaAfectada, int IdRegistro, string? ValoresAnteriores, string? ValoresNuevos);
 public record ApiResponse<T>(bool Success, string Message, T? Data, IEnumerable<string>? Errors = null);
 

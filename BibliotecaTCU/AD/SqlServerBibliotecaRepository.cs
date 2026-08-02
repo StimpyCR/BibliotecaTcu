@@ -41,5 +41,13 @@ public sealed class SqlServerBibliotecaRepository(string connectionString) : IBi
     public Prestamo? PrestamoPorId(int id)=>One("SELECT IdPrestamo,IdEjemplar,IdEstudiante,IdUsuario,FechaPrestamo,FechaDevolucionEsperada,FechaDevolucionReal,Estado FROM dbo.Prestamo WHERE IdPrestamo=@id",c=>Add(c,"@id",id),Loan);
     public Prestamo AgregarPrestamo(Prestamo x) {var id=Insert("INSERT dbo.Prestamo(IdEjemplar,IdEstudiante,IdUsuario,FechaPrestamo,FechaDevolucionEsperada,FechaDevolucionReal,Estado) OUTPUT INSERTED.IdPrestamo VALUES(@e,@s,@u,@fp,@fe,@fr,@es)",c=>{Add(c,"@e",x.IdEjemplar);Add(c,"@s",x.IdEstudiante);Add(c,"@u",x.IdUsuario);Add(c,"@fp",x.FechaPrestamo);Add(c,"@fe",x.FechaEsperada);Add(c,"@fr",x.FechaReal);Add(c,"@es",x.Estado);});return PrestamoPorId(id)!;}
     public void GuardarPrestamo(Prestamo x)=>Execute("UPDATE dbo.Prestamo SET FechaDevolucionReal=@f,Estado=@e WHERE IdPrestamo=@id",c=>{Add(c,"@f",x.FechaReal);Add(c,"@e",x.Estado);Add(c,"@id",x.Id);});
+    public IEnumerable<Categoria> Categorias()=>Many("SELECT IdCategoria,Nombre FROM dbo.Categoria ORDER BY Nombre",null,r=>new Categoria { Id=r.GetInt32(0),Nombre=r.GetString(1) });
+    public IEnumerable<AuditoriaResponse> Auditoria(DateTime? fechaInicio, DateTime? fechaFin, string? tipo) => Many("""
+        SELECT a.IdAuditoria,a.FechaHoraUTC,CONCAT(u.Nombre,' ',u.Apellidos),a.TipoTransaccion,a.TablaAfectada,a.IdRegistro,a.ValoresAnteriores,a.ValoresNuevos
+        FROM dbo.AuditoriaTransaccion a INNER JOIN dbo.Usuario u ON u.IdUsuario=a.IdUsuario
+        WHERE (@inicio IS NULL OR a.FechaHoraUTC>=@inicio) AND (@fin IS NULL OR a.FechaHoraUTC<DATEADD(day,1,@fin)) AND (@tipo IS NULL OR a.TipoTransaccion=@tipo)
+        ORDER BY a.FechaHoraUTC DESC
+        """,c=>{Add(c,"@inicio",fechaInicio);Add(c,"@fin",fechaFin);Add(c,"@tipo",string.IsNullOrWhiteSpace(tipo)?null:tipo);},r=>new AuditoriaResponse(Convert.ToInt32(r.GetInt64(0)),r.GetDateTime(1),r.GetString(2),r.GetString(3),r.GetString(4),r.GetInt32(5),r.IsDBNull(6)?null:r.GetString(6),r.IsDBNull(7)?null:r.GetString(7)));
+    public void RegistrarAuditoria(int idUsuario,string tipo,string tabla,int idRegistro,string? anteriores,string? nuevos)=>Execute("INSERT dbo.AuditoriaTransaccion(IdUsuario,TipoTransaccion,TablaAfectada,IdRegistro,ValoresAnteriores,ValoresNuevos,FechaHoraUTC) VALUES(@usuario,@tipo,@tabla,@registro,@anteriores,@nuevos,GETUTCDATE())",c=>{Add(c,"@usuario",idUsuario);Add(c,"@tipo",tipo);Add(c,"@tabla",tabla);Add(c,"@registro",idRegistro);Add(c,"@anteriores",anteriores);Add(c,"@nuevos",nuevos);});
     private int Insert(string sql,Action<SqlCommand> parameters) {using var c=Connection();using var cmd=new SqlCommand(sql,c);parameters(cmd);c.Open();return Convert.ToInt32(cmd.ExecuteScalar());}
 }

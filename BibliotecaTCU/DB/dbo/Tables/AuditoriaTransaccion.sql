@@ -8,8 +8,8 @@
     [ValoresNuevos]     NVARCHAR (MAX) NULL,
     [FechaHoraUTC]      DATETIME       DEFAULT (getdate()) NOT NULL,
     PRIMARY KEY CLUSTERED ([IdAuditoria] ASC),
-    CHECK ([TablaAfectada]='RecursoBibliografico' OR [TablaAfectada]='Usuario' OR [TablaAfectada]='Ejemplar' OR [TablaAfectada]='Prestamo'),
-    CHECK ([TipoTransaccion]='DesactivarUsuario' OR [TipoTransaccion]='DesactivarEjemplar' OR [TipoTransaccion]='ModificarEjemplar' OR [TipoTransaccion]='CrearEjemplar' OR [TipoTransaccion]='DevolverLibro' OR [TipoTransaccion]='CrearPrestamo'),
+    CONSTRAINT [CK_Auditoria_Tabla] CHECK ([TablaAfectada] IN ('RecursoBibliografico', 'Usuario', 'Ejemplar', 'Estudiante', 'Prestamo')),
+    CONSTRAINT [CK_Auditoria_Tipo] CHECK ([TipoTransaccion] IN ('CrearUsuario', 'ModificarUsuario', 'DesactivarUsuario', 'CrearRecurso', 'ModificarRecurso', 'DesactivarRecurso', 'CrearEjemplar', 'ModificarEjemplar', 'DesactivarEjemplar', 'CrearEstudiante', 'ModificarEstudiante', 'DesactivarEstudiante', 'CrearPrestamo', 'DevolverPrestamo', 'DevolverLibro')),
     FOREIGN KEY ([IdUsuario]) REFERENCES [dbo].[Usuario] ([IdUsuario])
 );
 

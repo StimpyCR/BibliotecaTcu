@@ -23,5 +23,8 @@ public sealed class InMemoryBibliotecaRepository : IBibliotecaRepository
     public IEnumerable<Prestamo> Prestamos() => _prestamos.Values.OrderByDescending(x=>x.Id); public Prestamo? PrestamoPorId(int id) => _prestamos.GetValueOrDefault(id);
     public Prestamo AgregarPrestamo(Prestamo x) { var p=new Prestamo { Id=Interlocked.Increment(ref _prestamoId), IdEjemplar=x.IdEjemplar, IdEstudiante=x.IdEstudiante, IdUsuario=x.IdUsuario, FechaPrestamo=x.FechaPrestamo, FechaEsperada=x.FechaEsperada, FechaReal=x.FechaReal, Estado=x.Estado }; _prestamos[p.Id]=p; return p; }
     public void GuardarPrestamo(Prestamo x) => _prestamos[x.Id]=x;
+    public IEnumerable<Categoria> Categorias() => [new Categoria { Id = 1, Nombre = "General" }];
+    public IEnumerable<AuditoriaResponse> Auditoria(DateTime? fechaInicio, DateTime? fechaFin, string? tipo) => [];
+    public void RegistrarAuditoria(int idUsuario, string tipo, string tabla, int idRegistro, string? valoresAnteriores, string? valoresNuevos) { }
     public Ejemplar AgregarEjemplar(Ejemplar x) { var e=new Ejemplar { Id=Interlocked.Increment(ref _ejemplarId), IdRecurso=x.IdRecurso, Codigo=x.Codigo, Estado=x.Estado }; _ejemplares[e.Id]=e; return e; }
 }
